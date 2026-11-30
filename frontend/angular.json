@@ -12,5 +12,8 @@
         "serve": { "builder": "@angular/build:dev-server", "configurations": { "development": { "buildTarget": "library-web:build" } }, "defaultConfiguration": "development" }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

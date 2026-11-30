@@ -26,6 +26,8 @@ Run the backend rules tests with:
 npm test
 ```
 
+The test suite verifies the seed data, title and author search, available-copy counts, 14-day due dates, three-loan limit, unavailable-copy rejection, returns, re-borrowing, and overdue loan details.
+
 ## Mock users
 
 - Avery Brooks - librarian
@@ -53,6 +55,12 @@ The seed contains 10 books, one librarian, two members, and an active overdue lo
 | `POST /api/loans/:loanId/return` | Mark an active loan returned |
 
 The backend, not the UI, enforces a 14-day due date, a maximum of three active loans per member, and copy availability. It also handles concurrent requests safely within its single in-memory process because the availability check and loan insertion are synchronous and atomic.
+
+## Requirement coverage
+
+- Members can browse/search the catalogue, see availability, borrow books, view their own active loans, and return them.
+- Librarians see every active loan with member, book, due date, and overdue status, and can mark any loan returned.
+- The Angular UI only presents the relevant member or librarian experience after selection in the mock-user dropdown.
 
 ## AI usage note
 
