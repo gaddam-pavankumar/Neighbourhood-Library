@@ -64,4 +64,4 @@ The backend, not the UI, enforces a 14-day due date, a maximum of three active l
 
 ## AI usage note
 
-I used OpenAI Codex to help scaffold the project structure, draft implementation code, and create focused tests. I reviewed and adapted the output. For example, I rejected adding real authentication because the brief explicitly makes it out of scope; the app instead uses the required mock-user dropdown and enforces the selected role through the available UI flows.
+I used ChatGPT to help scaffold the project structure, draft implementation code, and create focused tests. I reviewed and adapted the output. For example, I rejected adding real authentication because the brief explicitly makes it out of scope; the app instead uses the required mock-user dropdown and enforces the selected role through the available UI flows.
