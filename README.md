@@ -30,7 +30,7 @@ The test suite verifies the seed data, title and author search, available-copy c
 
 ## Deploy the frontend to Vercel
 
-Set the Vercel project's **Root Directory** to `frontend`. The Vercel configuration there builds the Angular app and publishes `dist/library-web/browser`, with a rewrite for client-side routes. Redeploy after changing the Root Directory or adding the configuration.
+Set the Vercel project's **Root Directory** to `frontend`. The Vercel configuration there builds the Angular app, publishes `dist/library-web/browser`, forwards `/api/*` requests to the Render backend, and rewrites client-side routes to the app. Redeploy after changing the Root Directory or adding the configuration.
 
 ## Mock users
 

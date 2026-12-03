@@ -14,7 +14,7 @@ export class AppComponent implements OnInit {
   users: User[] = []; books: Book[] = []; memberLoans: Loan[] = []; allLoans: Loan[] = []; selectedUserId = ''; memberView: 'catalogue' | 'loans' = 'catalogue'; search = ''; message = ''; isError = false;
   constructor(private api: LibraryApiService) {}
   get selectedUser() { return this.users.find((user) => user.id === this.selectedUserId); }
-  ngOnInit() { this.api.users().subscribe({ next: (users) => this.users = users, error: () => this.setMessage('Could not connect to the backend. Start it on port 3000.', true) }); this.loadBooks(); }
+  ngOnInit() { this.api.users().subscribe({ next: (users) => this.users = users, error: () => this.setMessage('Could not connect to the library API. Please try again later.', true) }); this.loadBooks(); }
   onUserChange() { this.message = ''; this.memberView = 'catalogue'; this.loadLoans(); }
   loadBooks() { this.api.books(this.search).subscribe((books) => this.books = books); }
   loadLoans() { if (!this.selectedUser) return; this.api.loans(this.selectedUser.role === 'MEMBER' ? this.selectedUser.id : undefined).subscribe((loans) => { if (this.selectedUser?.role === 'MEMBER') this.memberLoans = loans; else this.allLoans = loans; }); }

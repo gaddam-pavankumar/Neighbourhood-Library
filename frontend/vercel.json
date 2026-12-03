@@ -3,6 +3,10 @@
   "outputDirectory": "dist/library-web/browser",
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "https://neighbourhood-library.onrender.com/api/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }
